@@ -1,0 +1,9 @@
+{
+  "name": "takim-sandigi",
+  "private": true,
+  "description": "Tarayıcıda çalışan geliştirici araç kutusu. Bu dosya sadece testleri çalıştırmak için var; uygulamanın bağımlılığı yok.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

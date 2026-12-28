@@ -74,7 +74,10 @@
     border-color: var(--color-accent);
 }
 
-.text-area {
+/* Araçlardaki textarea'lar "textarea" sınıfını kullanıyor; eskiden sadece
+   ".text-area" tanımlı olduğu için bu kurallar hiç uygulanmıyordu. */
+.text-area,
+.textarea {
     display: block;
     max-width: none;
     font-family: ui-monospace, Consolas, monospace;

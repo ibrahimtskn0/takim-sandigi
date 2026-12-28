@@ -1,0 +1,54 @@
+# Takım Sandığı'nı GitHub Pages'te yayınlar.
+# Her main push'unda önce testler çalışır, geçerse site yayınlanır.
+#
+# İlk kez çalışması için repo ayarlarında bir kez:
+#   Settings > Pages > Build and deployment > Source: "GitHub Actions"
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  deploy:
+    # PR'larda sadece testler çalışır; yayın yalnızca main'den yapılır.
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # Sadece sitenin kendisi yayınlanır (testler ve package.json değil).
+      - name: Site klasörünü hazırla
+        run: |
+          mkdir _site
+          cp -r index.html assets _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
