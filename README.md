@@ -4,18 +4,21 @@ Yazılımcıların ve günlük bilgisayar kullanıcılarının ihtiyaç duyduğu
 
 Reklam, üyelik veya ücretli özellik yoktur. Tüm işlemler tarayıcıda yapılır; girilen hiçbir veri bir sunucuya gönderilmez.
 
+**Canlı demo:** https://ibrahimtskn0.github.io/takim-sandigi/
+
 **Geliştiren:** İbrahim Taşkın
-**Ders:** İnternet Programcılığı-I, Kayseri Ünversitesi Teknik Bilimler M.Y.O.
+**Ders:** İnternet Programcılığı-I, Kayseri Üniversitesi Teknik Bilimler M.Y.O.
 
 ## Kullanılan teknolojiler
 
 - HTML5
 - CSS3 (CSS değişkenleri, Grid, Flexbox, media query'ler)
 - Vanilla JavaScript (ES modülleri, dinamik `import()`)
-- Web Crypto API (`crypto.getRandomValues`)
+- Web Crypto API (`crypto.getRandomValues`, `crypto.randomUUID`)
+- TextEncoder/TextDecoder ve Intl API
 - Canvas API ve Clipboard API
 
-Framework veya backend kullanılmamıştır.
+Framework veya backend kullanılmamıştır. Testler için Node.js'in kendi test aracı (`node --test`) kullanılır; ek paket gerekmez.
 
 ## Araçlar
 
@@ -27,6 +30,12 @@ Framework veya backend kullanılmamıştır.
 | Şifre Oluşturucu | Seçilen karakter türleri ve uzunlukla güvenli rastgele şifre üretir, şifre gücünü gösterir. |
 | QR Kod Oluşturucu | Metin veya bağlantıdan taranabilir QR kod oluşturur ve PNG olarak indirir. |
 | Renk Dönüştürücü | HEX, RGB ve HSL biçimleri arasında anlık dönüşüm yapar. |
+| Base64 Kodlayıcı | Metni Base64'e kodlar ya da çözer; Türkçe karakterleri UTF-8 olarak doğru işler, URL-güvenli biçimi destekler. |
+| URL Kodlayıcı | Tek bir değeri ya da tam adresi kodlar/çözer, sorgu parametrelerini listeler. |
+| UUID Oluşturucu | 1-100 arası rastgele UUID (v4) üretir; büyük harf ve tiresiz seçenekleri var. |
+| Zaman Damgası Dönüştürücü | Unix zaman damgası (saniye ya da milisaniye) ile yerel tarih, UTC ve "3 gün önce" gibi göreli zaman arasında dönüşüm yapar. |
+| Regex Test Aracı | Düzenli ifadeyi bayraklarıyla birlikte metinde dener, eşleşmeleri işaretler ve yakalanan grupları gösterir. |
+| Markdown Önizleme | Markdown metnini yazarken canlı önizler ve HTML çıktısını kopyalar. Girilen HTML çalıştırılmaz. |
 
 ## Öne çıkan özellikler
 
@@ -47,12 +56,27 @@ Uygulama JavaScript modülleri kullandığı için `index.html` dosyasına çift
 2. **Live Server** eklentisini kur.
 3. `index.html` dosyasına sağ tıklayıp **Open with Live Server** seçeneğini seç.
 
+### Testler
+
+Araçların hesap yapan kısımları (Base64, URL, UUID, zaman damgası, regex, Markdown) için testler `tests/` klasöründe. Node.js 20+ yüklüyse:
+
+```bash
+npm test
+```
+
+### Yayına alma (GitHub Pages)
+
+`.github/workflows/pages.yml`, main dalına her gönderimde testleri çalıştırır ve geçerse siteyi GitHub Pages'e yükler. İlk sefer için repo ayarlarında **Settings > Pages > Source: GitHub Actions** seçilmelidir.
+
 ## Dosya yapısı
 
 ```text
 takim-sandigi/
 ├── index.html
 ├── README.md
+├── package.json               Sadece "npm test" için
+├── tests/                     Araç testleri
+├── .github/workflows/         GitHub Pages yayını
 └── assets/
     ├── css/
     │   ├── style.css          Renk değişkenleri ve temel stiller
@@ -95,14 +119,13 @@ Kütüphane proje içinde (`assets/vendor/`) bulunur; QR kod oluşturmak için i
 - JSON hata açıklaması tarayıcıdan geldiği için çoğu tarayıcıda İngilizcedir.
 - Açık tema seçiliyken sayfa yenilendiğinde çok kısa süre koyu tema görünebilir.
 - Favori araçlar özelliği bu sürümde yoktur.
+- Markdown önizleme temel öğeleri destekler; tablo, iç içe liste ve resim yoktur.
+- Regex test aracı aşırı karmaşık bir desende (felaket geri izleme) tarayıcı sekmesini bir süre dondurabilir; en fazla 500 eşleşme gösterilir.
 
 ## Gelecekte eklenebilecekler
 
 - Favori araçlar
 - Gradient oluşturucuda ikiden fazla renk
-- UUID oluşturucu
-- Base64 ve URL encode/decode
-- Markdown önizleyici
-- Timestamp dönüştürücü
 - CSS box-shadow oluşturucu
-- Regex test aracı
+- Çevrimdışı çalışma (PWA)
+- Markdown önizlemede tablo desteği
